@@ -2,7 +2,9 @@
 
 ## Overview
 
-This is a full-stack Brazilian banking application built with React, Express.js, and PostgreSQL. The application provides a comprehensive banking interface with payment processing, transaction management, fund restrictions, and administrative controls. It supports Brazilian banking standards including PIX, TED, and DOC payment methods with proper validation for CPF, bank accounts, and other Brazilian-specific requirements.
+This is a full-stack Brazilian banking application prototype built with React, Express.js, and PostgreSQL. The application demonstrates a payment system where funds can be deposited into recipient accounts but withdrawal access can be restricted and controlled administratively. It supports Brazilian banking standards including PIX, TED, and DOC payment methods with proper validation for CPF, bank accounts, and other Brazilian-specific requirements.
+
+**Key Feature**: The system allows sending payments that appear in recipient accounts but blocks withdrawal until manually released by administrators - perfect for controlled payment scenarios.
 
 ## User Preferences
 
