@@ -21,12 +21,6 @@ interface FundRestriction {
   };
 }
 
-interface SystemStats {
-  totalTransactions: number;
-  totalRestricted: number;
-  totalVolume: string;
-}
-
 export function FundManagement() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -35,7 +29,7 @@ export function FundManagement() {
     queryKey: ['/api/admin/fund-restrictions'],
   });
 
-  const { data: systemStats } = useQuery<SystemStats>({
+  const { data: systemStats } = useQuery({
     queryKey: ['/api/admin/stats'],
   });
 
