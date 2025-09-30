@@ -18,6 +18,7 @@ import { validateCPF, formatCPF, formatCurrency, formatPhone, validatePIXKey, br
 
 const paymentSchema = z.object({
   method: z.enum(['PIX', 'TED', 'DOC']),
+  toUserId: z.number().default(2),
   amount: z.string().min(1, 'Valor é obrigatório'),
   recipientName: z.string().min(1, 'Nome do destinatário é obrigatório'),
   description: z.string().optional(),
@@ -43,6 +44,7 @@ export function PaymentForm() {
     resolver: zodResolver(paymentSchema),
     defaultValues: {
       method: 'PIX',
+      toUserId: 2,
       isRestricted: false,
       notifyRecipient: true,
       requiresManualApproval: false,
@@ -93,7 +95,10 @@ export function PaymentForm() {
                     name="payment-method"
                     value={method.value}
                     checked={selectedMethod === method.value}
-                    onChange={() => setSelectedMethod(method.value as 'PIX' | 'TED' | 'DOC')}
+                    onChange={() => {
+                      setSelectedMethod(method.value as 'PIX' | 'TED' | 'DOC');
+                      form.setValue('method', method.value as 'PIX' | 'TED' | 'DOC');
+                    }}
                     className="peer hidden"
                   />
                   <label

@@ -3,12 +3,48 @@ import { Wallet, Clock, CheckCircle, Lock, TrendingUp, Bell, AlertTriangle, Info
 import { useQuery } from "@tanstack/react-query";
 import { TransactionList } from "@/components/transaction/transaction-list";
 
+interface DashboardStats {
+  totalBalance: string;
+  pendingCount: number;
+  todayCount: number;
+  restrictedAmount: string;
+}
+
+interface Notification {
+  id: number;
+  title: string;
+  message: string;
+}
+
+const colorClasses = {
+  'brand-blue': {
+    text: 'text-brand-blue',
+    bg: 'bg-brand-blue',
+    bgOpacity: 'bg-brand-blue bg-opacity-10'
+  },
+  'brand-orange': {
+    text: 'text-brand-orange',
+    bg: 'bg-brand-orange',
+    bgOpacity: 'bg-brand-orange bg-opacity-10'
+  },
+  'brand-green': {
+    text: 'text-brand-green',
+    bg: 'bg-brand-green',
+    bgOpacity: 'bg-brand-green bg-opacity-10'
+  },
+  'brand-red': {
+    text: 'text-brand-red',
+    bg: 'bg-brand-red',
+    bgOpacity: 'bg-brand-red bg-opacity-10'
+  }
+} as const;
+
 export default function Dashboard() {
-  const { data: stats, isLoading: statsLoading } = useQuery({
+  const { data: stats, isLoading: statsLoading } = useQuery<DashboardStats>({
     queryKey: ['/api/dashboard/stats'],
   });
 
-  const { data: notifications } = useQuery({
+  const { data: notifications } = useQuery<Notification[]>({
     queryKey: ['/api/notifications'],
     select: (data) => data.slice(0, 3), // Show only recent notifications
   });
@@ -77,6 +113,7 @@ export default function Dashboard() {
           {dashboardCards.map((card) => {
             const IconComponent = card.icon;
             const TrendIcon = card.trendIcon;
+            const colors = colorClasses[card.color as keyof typeof colorClasses];
             
             return (
               <Card key={card.title} className="border border-gray-200">
@@ -84,13 +121,13 @@ export default function Dashboard() {
                   <div className="flex items-center justify-between mb-4">
                     <div>
                       <p className="text-sm text-gray-500">{card.title}</p>
-                      <p className={`text-2xl font-bold text-${card.color}`}>{card.value}</p>
+                      <p className={`text-2xl font-bold ${colors.text}`}>{card.value}</p>
                     </div>
-                    <div className={`w-12 h-12 bg-${card.color} bg-opacity-10 rounded-full flex items-center justify-center`}>
-                      <IconComponent className={`h-6 w-6 text-${card.color}`} />
+                    <div className={`w-12 h-12 ${colors.bgOpacity} rounded-full flex items-center justify-center`}>
+                      <IconComponent className={`h-6 w-6 ${colors.text}`} />
                     </div>
                   </div>
-                  <div className={`text-sm ${card.color === 'brand-green' ? 'text-brand-green' : 'text-gray-600'} flex items-center`}>
+                  <div className={`text-sm ${card.color === 'brand-green' ? colors.text : 'text-gray-600'} flex items-center`}>
                     {TrendIcon && <TrendIcon className="h-4 w-4 mr-1" />}
                     {card.trend}
                   </div>
